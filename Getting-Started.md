@@ -3,7 +3,7 @@ learn how to use RestrictionHelper as fast as possible, so that you can stop wor
 restrictions and start writing code.
 
 First, you'll need to set up your build tool so that you can actually use
-RestrictionHelper in your project. For that, see these guides:
+RestrictionHelper in your project. For that, see one of these guides:
 * [Maven Setup](Maven-Setup)
 * [Gradle Setup](Gradle-Setup)
 
@@ -37,7 +37,7 @@ register the appropriate restriction checker. The restriction checker
 has to be constructed with a DebugLogger, which RestrictionHelper generates for you.
 
 RestrictionHelper has a ton of restrictions built-in, with more being added constantly. 
-The hope is  that you won't have to write a restriction checker yourself. For a
+The hope is that you won't have to write a restriction checker yourself. For a
 list of built-in restrictions, look at the [restrictions
 package](https://github.com/ItsTehBrian/RestrictionHelper/tree/master/src/main/java/xyz/tehbrian/restrictionhelper/restrictions)
 in RestrictionHelper's source.
@@ -52,6 +52,9 @@ private void setupRestrictions() {
     if (pm.getPlugin("WorldGuard") != null) { 
         restrictionHelper.registerRestriction(new WorldGuardRestriction(debugLogger));
     }
+
+    // If you'd like, you can enable the debug logger like so:
+    debugLogger.setDebug(true);
 }
 ```
 
