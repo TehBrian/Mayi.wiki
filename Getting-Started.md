@@ -1,3 +1,13 @@
+Welcome to the Getting Started guide! The goal of this little document is to help you
+learn how to use RestrictionHelper as fast as possible, so that you can stop worrying about
+restrictions and start writing code.
+
+First, you'll need to set up your build tool so that you can actually use
+RestrictionHelper in your project. For that, see these guides:
+
+* [Maven Setup](Maven-Setup)
+* [Gradle Setup](Gradle-Setup)
+
 ### 1. get the dependency in your project
 RestrictionHelper is published on Maven Central.
 
