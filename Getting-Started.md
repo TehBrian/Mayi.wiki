@@ -4,89 +4,17 @@ restrictions and start writing code.
 
 First, you'll need to set up your build tool so that you can actually use
 RestrictionHelper in your project. For that, see these guides:
-
 * [Maven Setup](Maven-Setup)
 * [Gradle Setup](Gradle-Setup)
 
-### 1. get the dependency in your project
-RestrictionHelper is published on Maven Central.
+After you've finished, continue reading below.
 
-![Maven Central](https://img.shields.io/maven-central/v/xyz.tehbrian/restrictionhelper)
-
-Replace `[latest version]` with the version found above.
-
-For Maven:
-```xml
-<dependency>
-    <groupId>xyz.tehbrian</groupId>
-    <artifactId>restrictionhelper</artifactId>
-    <version>[latest version]</version>
-    <scope>provided</scope>
-</dependency>
-```
-
-For Gradle:
-```groovy
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    compile 'xyz.tehbrian:restrictionhelper:[latest version]'
-}
-```
-
-### 2. shade and relocate the dependency
-Replace `[your plugin package]` with your plugin's package.
-
-For Maven:
-```xml
-<build>
-    <plugins>
-        <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-shade-plugin</artifactId>
-            <version>3.2.4</version>
-            <configuration>
-                <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml
-                </dependencyReducedPomLocation>
-                <relocations>
-                    <relocation>
-                        <pattern>xyz.tehbrian.restrictionhelper</pattern>
-                        <shadedPattern>[your plugin package].restrictionhelper</shadedPattern>
-                    </relocation>
-                </relocations>
-            </configuration>
-            <executions>
-                <execution>
-                    <phase>package</phase>
-                    <goals>
-                        <goal>shade</goal>
-                    </goals>
-                </execution>
-            </executions>
-        </plugin>
-    </plugins>
-</build>
-```
-
-For Gradle, using [shadow](https://github.com/johnrengelman/shadow):
-```groovy
-plugins {
-    id 'com.github.johnrengelman.shadow' version '6.1.0'
-}
-
-shadowJar {
-    relocate 'xyz.tehbrian.restrictionhelper', '[your plugin package].restrictionhelper'
-}
-```
-
-### 3. get an instance of RestrictionHelper
+### 1. get an instance of RestrictionHelper
 To get an instance of RestrictionHelper, simply instantiate a new instance with
 `new` and pass in your plugin's logger as the constructor's argument.
 
 ```java
-class MyPlugin extends JavaPlugin {
+class ExamplePlugin extends JavaPlugin {
 
     private RestrictionHelper restrictionHelper;
 
@@ -100,10 +28,52 @@ class MyPlugin extends JavaPlugin {
 }
 ```
 
-### 4. register the appropriate restrictions
+### 2. register the appropriate restrictions
 In the future, this may be done automatically for you by RestrictionHelper, but 
 for now, your plugin must do it manually.
 
-All you need to do is check if a specific plugin is 
+All you need to do is check if a specific plugin is enabled, and if so,
+register the appropriate restriction checker.
 
-### 5. check restrictions whenever you need to
+The restriction checker has to be constructed with a DebugLogger, which
+RestrictionHelper generates for you.
+
+RestrictionHelper has a ton of restrictions built-in. The hope is 
+that you won't have to write a restriction checker yourself. For a
+list of the built-in restrictions, look in the [restrictions
+package](https://github.com/ItsTehBrian/RestrictionHelper/tree/master/src/main/java/xyz/tehbrian/restrictionhelper/restrictions)
+in RestrictionHelper's source.
+
+That's a whole lot of words for not a lot of code. Here's what that
+looks like in practice, using WorldGuard as an example:
+```java
+private void setupRestrictions() {
+    DebugLogger debugLogger = restrictionHelper.getDebugLogger();
+    PluginManager pm = getServer().getPluginManager();
+
+    if (pm.getPlugin("WorldGuard") != null) { 
+        restrictionHelper.registerRestriction(new WorldGuardRestriction(debugLogger));
+    }
+}
+```
+
+### 3. check restrictions whenever you need to
+Now that you've registered the restrictions you want, simply call RestrictionHelper#checkRestrictions in your code wherever you'd like.
+
+The three arguments you must pass are the player, the location you'd like to check, and the type of action you're trying to check if the player has access for.
+
+
+As an example, pretend we'd like to make the player destroy any block they click on, but we want to make sure the player has access to do that.
+```java
+@EventHandler
+public void onInteract(PlayerInteractEvent event) {
+    // Notice we pass through the BREAK ActionType rather than INTERACT, because we're checking
+    // whether the player has permission to break that block, and it doesn't matter what
+    // the root cause of the action is.
+    if (!restrictionHelper.check(event.getPlayer(), event.getClickedBlock(), ActionType.BREAK) {
+        event.getClickedBlock().setType(Material.AIR); 
+    }
+}
+```
+
+Easy as that!
