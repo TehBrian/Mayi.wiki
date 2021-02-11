@@ -1,5 +1,3 @@
-## Using
-
 ### 1. get the dependency in your project
 RestrictionHelper is published on Maven Central.
 
