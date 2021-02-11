@@ -33,18 +33,16 @@ In the future, this may be done automatically for you by RestrictionHelper, but
 for now, your plugin must do it manually.
 
 All you need to do is check if a specific plugin is enabled, and if so,
-register the appropriate restriction checker.
+register the appropriate restriction checker. The restriction checker 
+has to be constructed with a DebugLogger, which RestrictionHelper generates for you.
 
-The restriction checker has to be constructed with a DebugLogger, which
-RestrictionHelper generates for you.
-
-RestrictionHelper has a ton of restrictions built-in. The hope is 
-that you won't have to write a restriction checker yourself. For a
-list of the built-in restrictions, look in the [restrictions
+RestrictionHelper has a ton of restrictions built-in, with more being added constantly. 
+The hope is  that you won't have to write a restriction checker yourself. For a
+list of built-in restrictions, look at the [restrictions
 package](https://github.com/ItsTehBrian/RestrictionHelper/tree/master/src/main/java/xyz/tehbrian/restrictionhelper/restrictions)
 in RestrictionHelper's source.
 
-That's a whole lot of words for not a lot of code. Here's what that
+That's a whole lot of words for not a whole lot of code. Here's what that
 looks like in practice, using WorldGuard as an example:
 ```java
 private void setupRestrictions() {
@@ -58,17 +56,19 @@ private void setupRestrictions() {
 ```
 
 ### 3. check restrictions whenever you need to
-Now that you've registered the restrictions you want, simply call RestrictionHelper#checkRestrictions in your code wherever you'd like.
+Now that you've registered the restrictions you want, simply call RestrictionHelper#checkRestrictions 
+in your code wherever you'd like.
 
-The three arguments you must pass are the player, the location you'd like to check, and the type of action you're trying to check if the player has access for.
+The three arguments that you must pass are the player, the location you'd like to check, and the type 
+of action you're trying to check if the player has access to perform.
 
-
-As an example, pretend we'd like to make the player destroy any block they click on, but we want to make sure the player has access to do that.
+As an example, let's say we'd like to make the player destroy any block they click on, but we want to 
+make sure the player has access to do that. Simply:
 ```java
 @EventHandler
 public void onInteract(PlayerInteractEvent event) {
-    // Notice we pass through the BREAK ActionType rather than INTERACT, because we're checking
-    // whether the player has permission to break that block, and it doesn't matter what
+    // Notice we pass the BREAK ActionType rather than INTERACT, because we're checking
+    // whether the player has permission to break that block. It doesn't matter what
     // the root cause of the action is.
     if (!restrictionHelper.check(event.getPlayer(), event.getClickedBlock(), ActionType.BREAK) {
         event.getClickedBlock().setType(Material.AIR); 
