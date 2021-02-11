@@ -15,4 +15,4 @@ plugins, and so, out of frustration, RestrictionHelper was born.
 This small dependency aims to make it easier to check whether a player should be able to perform an action according to
 all the protection plugins enabled on the server. Rather than muddying your plugin's code with tons of API checks for
 other plugins, simply get an instance of RestrictionHelper, register the appropriate restrictions, and check them when
-needed. For more information on how to use RestrictionHelper, see [Using](#using).
+needed.
