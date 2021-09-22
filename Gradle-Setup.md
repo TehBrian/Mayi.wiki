@@ -5,25 +5,25 @@ RestrictionHelper is published on Maven Central.
 
 Replace `[latest version]` with the version found above.
 
-```groovy
+```kotlin
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    compile 'xyz.tehbrian:restrictionhelper:[latest version]'
+    compile("xyz.tehbrian:restrictionhelper:[latest version]")
 }
 ```
 
 ### 2. shade and relocate the dependency
 Replace `[your plugin package]` with your plugin's package.
 
-```groovy
+```kotlin
 plugins {
-    id 'com.github.johnrengelman.shadow' version '6.1.0'
+    id("com.github.johnrengelman.shadow") version "7.0.0"
 }
 
-shadowJar {
-    relocate 'xyz.tehbrian.restrictionhelper', '[your plugin package].restrictionhelper'
+tasks.shadowJar {
+    relocate("xyz.tehbrian.restrictionhelper", "[your plugin package].restrictionhelper")
 }
 ```
