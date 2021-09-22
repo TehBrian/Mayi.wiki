@@ -39,7 +39,7 @@ has to be constructed with a DebugLogger, which RestrictionHelper generates for 
 RestrictionHelper has a ton of restrictions built-in, with more being added constantly. 
 The hope is that you won't have to write a restriction checker yourself. For a
 list of built-in restrictions, look at the [restrictions
-package](https://github.com/ItsTehBrian/RestrictionHelper/tree/master/src/main/java/xyz/tehbrian/restrictionhelper/restrictions)
+package](https://github.com/TehBrian/RestrictionHelper/tree/main/spigot/src/main/java/xyz/tehbrian/restrictionhelper/spigot/restrictions)
 in RestrictionHelper's source.
 
 That's a whole lot of words for not a whole lot of code. Here's what that
