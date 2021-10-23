@@ -24,6 +24,6 @@ plugins {
 }
 
 tasks.shadowJar {
-    relocate("xyz.tehbrian.restrictionhelper", "[your plugin package].restrictionhelper")
+    relocate("xyz.tehbrian.restrictionhelper", "[your plugin package].libs.restrictionhelper")
 }
 ```
