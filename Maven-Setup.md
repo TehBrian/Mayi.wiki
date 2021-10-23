@@ -30,7 +30,7 @@ Replace `[your plugin package]` with your plugin's package.
                 <relocations>
                     <relocation>
                         <pattern>xyz.tehbrian.restrictionhelper</pattern>
-                        <shadedPattern>[your plugin package].restrictionhelper</shadedPattern>
+                        <shadedPattern>[your plugin package].libs.restrictionhelper</shadedPattern>
                     </relocation>
                 </relocations>
             </configuration>
