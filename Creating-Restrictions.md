@@ -1,12 +1,7 @@
-to-do
+1. Make a new class that extends Restriction.
+2. Implement Restriction#check using the API of whatever plugin you're writing against.
+3. Add the @RestrictionInfo annotation to your class with the relevant information.
 
+And you're done!
 
-..
-
-(till I actually properly write this thing out, here's a super fast version)
-
-(make a new class, extend Restriction. implement Restriction#check against the
-api of whatever plugin you're writing against. check out the worldguard
-and plotsquared restriction checkers for some examples on how to do that.)
-
-(and ur done, I guess. lol.)
+Check out the built-in WorldGuard and PlotSquared restrictions for some example code.
