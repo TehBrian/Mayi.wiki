@@ -1,7 +1,7 @@
 ### 1. add the library to your project
 RestrictionHelper is published on https://repo.thbn.me.
 
-Replace `[latest version]` with the [plugin's latest release](https://github.com/TehBrian/RestrictionHelper/tags)
+Replace `[latest version]` with the [plugin's latest release](https://github.com/TehBrian/RestrictionHelper/tags).
 
 ```kotlin
 repositories {
