@@ -10,8 +10,8 @@ RestrictionHelper in your project. For that, see one of these guides:
 After you've finished, continue reading below.
 
 ### 1. get an instance of RestrictionHelper
-To get an instance of RestrictionHelper, simply instantiate a new instance with
-`new` and pass in your plugin's logger as the constructor's argument.
+To get an instance of RestrictionHelper, simply instantiate a new instance
+and pass in your plugin's logger as the constructor's argument.
 
 ```java
 class ExamplePlugin extends JavaPlugin {
