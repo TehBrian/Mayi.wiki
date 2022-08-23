@@ -1,17 +1,15 @@
-### 1. get the dependency in your project
-RestrictionHelper is published on Maven Central.
+### 1. add the library to your project
+RestrictionHelper is published on https://repo.thbn.me.
 
-![Maven Central](https://img.shields.io/maven-central/v/xyz.tehbrian/restrictionhelper)
-
-Replace `[latest version]` with the version found above.
+Replace `[latest version]` with the [plugin's latest release](https://github.com/TehBrian/RestrictionHelper/tags)
 
 ```kotlin
 repositories {
-    mavenCentral()
+  maven("https://repo.thbn.me/releases/")
 }
 
 dependencies {
-    compile("xyz.tehbrian:restrictionhelper:[latest version]")
+  compile("xyz.tehbrian:restrictionhelper:[latest version]")
 }
 ```
 
@@ -20,10 +18,10 @@ Replace `[your plugin package]` with your plugin's package.
 
 ```kotlin
 plugins {
-    id("com.github.johnrengelman.shadow") version "7.0.0"
+  id("com.github.johnrengelman.shadow") version "7.1.2"
 }
 
 tasks.shadowJar {
-    relocate("xyz.tehbrian.restrictionhelper", "[your plugin package].libs.restrictionhelper")
+  relocate("xyz.tehbrian.restrictionhelper", "[your plugin package].libs.restrictionhelper")
 }
 ```
