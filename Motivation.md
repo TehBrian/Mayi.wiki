@@ -2,7 +2,7 @@ Protection plugins, such as WorldGuard and PlotSquared, restrict certain actions
 
 Normally, when a plugin prevents an event from occurring, it cancels the event. Then, other plugins can choose to ignore cancelled events, thereby allowing them to respect restricted actions without caring which plugin is preventing them or why.
 
-However, commands or other non-event-based functionality that modify potentially-restricted blocks must interface directly with the protection plugin. This forces other plugins to either become incompatible with that plugin or use the plugin's API to check building restrictions.
+However, commands—or other non-event-based functionality—that modify potentially-restricted blocks must interface directly with the protection plugin. This forces other plugins to either become incompatible with that plugin or use the plugin's API to check building restrictions.
 
 Since there are so many popular protection plugins out there, each with their own API, it became incredibly tedious to program for each one across all of my plugins, and so RestrictionHelper was born.
 
