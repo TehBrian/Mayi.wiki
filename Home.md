@@ -1,6 +1,6 @@
 Welcome to the RestrictionHelper wiki!
 
-First, check out the [getting started](Getting-Started) guide.
+First, check out the [Getting Started guide](Getting-Started).
 
 Then, it'd probably be a good idea to learn how to [create your own restrictions](Creating-Restrictions).
 
