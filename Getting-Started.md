@@ -1,3 +1,5 @@
+**_Warning:_ This page currently contains outdated information for the latest version of RestrictionHelper. This'll be updated eventually whenever I get to it.**
+
 Welcome to the Getting Started guide! The goal of this little document is to help you
 learn how to use RestrictionHelper as fast as possible, so that you can stop worrying about
 restrictions and start writing code.
