@@ -1,7 +1,7 @@
 ### 1. add the library to your project
 RestrictionHelper is published on https://repo.thbn.me.
 
-Replace `[latest version]` with the [plugin's latest release](https://github.com/TehBrian/RestrictionHelper/tags).
+Replace `[version]` with the [library's latest release](https://github.com/TehBrian/RestrictionHelper/tags).
 
 ```kotlin
 repositories {
@@ -9,7 +9,7 @@ repositories {
 }
 
 dependencies {
-  compile("xyz.tehbrian:restrictionhelper:[latest version]")
+  implementation("dev.tehbrian.restrictionhelper:restrictionhelper-spigot:[version]")
 }
 ```
 
@@ -22,6 +22,6 @@ plugins {
 }
 
 tasks.shadowJar {
-  relocate("xyz.tehbrian.restrictionhelper", "[your plugin package].libs.restrictionhelper")
+  relocate("dev.tehbrian.restrictionhelper", "[your plugin package].libs.restrictionhelper")
 }
 ```
