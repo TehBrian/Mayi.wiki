@@ -79,7 +79,7 @@ public void onEnable() {
   if (pm.getPlugin("PlotSquared") != null) { 
     this.restrictionHelper.registerRestriction(new R_PlotSquared_6(logger));
   }
-  // and so on for every other plugin.
+  // And so on for every other plugin.
 }
 ```
 
