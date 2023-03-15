@@ -83,7 +83,7 @@ public void onEnable() {
 }
 ```
 
-### 4. check RestrictionHelper as needed
+## 4. check RestrictionHelper as needed
 Now that you've registered the restrictions, simply call `RestrictionHelper#checkRestrictions`
 wherever you'd like.
 
