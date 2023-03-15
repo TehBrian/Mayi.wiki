@@ -1,7 +1,7 @@
 ### 1. add the library to your project
 RestrictionHelper is published on https://repo.thbn.me.
 
-Replace `[latest version]` with the [plugin's latest release](https://github.com/TehBrian/RestrictionHelper/tags).
+Replace `[version]` with the [library's latest release](https://github.com/TehBrian/RestrictionHelper/tags).
 
 ```xml
 <repository>
@@ -10,10 +10,9 @@ Replace `[latest version]` with the [plugin's latest release](https://github.com
 </repository>
 
 <dependency>
-  <groupId>xyz.tehbrian</groupId>
-  <artifactId>restrictionhelper</artifactId>
-  <version>[latest version]</version>
-  <scope>provided</scope>
+  <groupId>dev.tehbrian.restrictionhelper</groupId>
+  <artifactId>restrictionhelper-spigot</artifactId>
+  <version>[version]</version>
 </dependency>
 ```
 
@@ -32,7 +31,7 @@ Replace `[your plugin package]` with your plugin's package.
         </dependencyReducedPomLocation>
         <relocations>
           <relocation>
-            <pattern>xyz.tehbrian.restrictionhelper</pattern>
+            <pattern>dev.tehbrian.restrictionhelper</pattern>
             <shadedPattern>[your plugin package].libs.restrictionhelper</shadedPattern>
           </relocation>
         </relocations>
