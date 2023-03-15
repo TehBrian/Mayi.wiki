@@ -1,7 +1,7 @@
 ### 1. add the library to your project
 RestrictionHelper is published on https://repo.thbn.me.
 
-Replace `[version]` with the [library's latest release](https://github.com/TehBrian/RestrictionHelper/tags).
+Replace `[latest version]` with the [library's latest release](https://github.com/TehBrian/RestrictionHelper/tags).
 
 ```xml
 <repository>
@@ -12,7 +12,7 @@ Replace `[version]` with the [library's latest release](https://github.com/TehBr
 <dependency>
   <groupId>dev.tehbrian.restrictionhelper</groupId>
   <artifactId>restrictionhelper-spigot</artifactId>
-  <version>[version]</version>
+  <version>[latest version]</version>
 </dependency>
 ```
 
