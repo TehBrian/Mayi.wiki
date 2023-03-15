@@ -43,13 +43,15 @@ You can either register restrictions with RestrictionLoader or by checking for p
 
 ### register restrictions with RestrictionLoader *(recommended)*
 To register restrictions with RestrictionLoader, instantiate the implementation
-specific to your platform, passing to the constructor your plugin's logger, the list
-of plugins to check against, and the restrictions that should be registered if the
-corresponding plugin is detected.
+specific to your platform. (So, if you're using Spigot or one of its forks, such
+as Paper, use `SpigotRestrictionLoader`.)
 
-RestrictionLoader will then check each plugin on the server and, if it detects
+Pass to the constructor: your plugin's logger, the list of plugins to check against,
+and the restrictions that should be registered if a relevant plugin is detected.
+
+The RestrictionLoader will then check each plugin on the server. If it detects
 a plugin with a name, version, and main class that corresponds to one of the
-restrictions, will register the corresponding restriction.
+restrictions, it will register the corresponding restriction.
 
 ```java
 public void onEnable() {
@@ -86,7 +88,7 @@ Now that you've registered the restrictions, simply call `RestrictionHelper#chec
 wherever you'd like.
 
 The three arguments that you must pass are the player, the location you'd like to check, and the type 
-of action you're trying to check if the player has access to perform.
+of action that you're trying to check whether the player has access to perform.
 
 As an example, let's say we'd like to make the player destroy any block they click on, but we want to 
 make sure the player has access to do that.
