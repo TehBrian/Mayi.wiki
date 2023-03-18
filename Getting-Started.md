@@ -99,7 +99,7 @@ public void onInteract(PlayerInteractEvent event) {
   // Notice we pass the BREAK ActionType rather than INTERACT, because we're checking
   // whether the player has permission to break that block. It doesn't matter what
   // the root cause of the action is.
-  if (!restrictionHelper.checkRestrictions(event.getPlayer(), event.getClickedBlock(), ActionType.BREAK) {
+  if (restrictionHelper.checkRestrictions(event.getPlayer(), event.getClickedBlock(), ActionType.BREAK) {
     event.getClickedBlock().setType(Material.AIR); 
   }
 }
