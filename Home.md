@@ -1,4 +1,4 @@
-Welcome to the RestrictionHelper wiki!
+Welcome to the Mayi wiki!
 
 First, check out the [Getting Started](Getting-Started) guide.
 
