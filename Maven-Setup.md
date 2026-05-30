@@ -1,22 +1,24 @@
 ### 1. add the library to your project
-RestrictionHelper is published on https://repo.thbn.me.
 
-Replace `[latest version]` with the [library's latest release](https://github.com/TehBrian/RestrictionHelper/tags).
+Mayi is published on https://repo.tehbrian.dev.
+
+Replace `[latest version]` with the [library's latest release](https://github.com/TehBrian/Mayi/tags).
 
 ```xml
 <repository>
-  <id>thbn</id>
-  <url>https://repo.thbn.me/releases/</url>
+  <id>tehbrian</id>
+  <url>https://repo.tehbrian.dev/releases/</url>
 </repository>
 
 <dependency>
-  <groupId>dev.tehbrian.restrictionhelper</groupId>
-  <artifactId>restrictionhelper-spigot</artifactId>
+  <groupId>dev.tehbrian</groupId>
+  <artifactId>mayi-paper</artifactId>
   <version>[latest version]</version>
 </dependency>
 ```
 
 ### 2. shade and relocate the dependency
+
 Replace `[your plugin package]` with your plugin's package.
 
 ```xml
@@ -31,8 +33,8 @@ Replace `[your plugin package]` with your plugin's package.
         </dependencyReducedPomLocation>
         <relocations>
           <relocation>
-            <pattern>dev.tehbrian.restrictionhelper</pattern>
-            <shadedPattern>[your plugin package].libs.restrictionhelper</shadedPattern>
+            <pattern>dev.tehbrian.mayi</pattern>
+            <shadedPattern>[your plugin package].libs.mayi</shadedPattern>
           </relocation>
         </relocations>
       </configuration>
